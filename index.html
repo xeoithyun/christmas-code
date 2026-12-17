@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>SKN CHRISTMAS | 나의 참여 코드</title>
+<style>
+:root{color-scheme:dark;--green:#103a30;--gold:#eed09a;--cream:#fffaef;--red:#b62d43;--muted:#b9cdc4}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;color:var(--cream);background:radial-gradient(ellipse at 50% 0,#245b46,transparent 55%),#09271f}
+main{max-width:530px;margin:auto;padding:36px 18px 40px}header{text-align:center;padding:0 0 24px}.eyebrow{font-size:11px;letter-spacing:.24em;color:var(--gold);font-weight:700}.ornament{font-size:46px;margin:10px 0 2px}h1{font-size:clamp(29px,7vw,40px);line-height:1.2;margin:8px 0 12px;letter-spacing:-.045em}header p{color:var(--muted);margin:0}
+.panel{background:#fffaf0;color:#173b30;border:1px solid #e7d0a3;border-radius:24px;padding:25px;box-shadow:0 18px 50px #0004}label{display:block;font-weight:700;margin:0 0 7px}input{width:100%;font:inherit;color:#173b30;background:white;border:1px solid #d9d7cc;border-radius:11px;padding:12px 13px;margin:0 0 16px}input:focus{outline:2px solid #a97639;outline-offset:1px}button,a.cta{font:inherit;font-weight:750;cursor:pointer;border:0;border-radius:11px;text-align:center;text-decoration:none}button:disabled{cursor:wait;opacity:.65}.submit{width:100%;background:var(--red);color:white;padding:13px}.notice{font-size:12px;color:#62665e;margin:13px 0 0}.status{margin:12px 0 0;color:#a02035;font-weight:600;overflow-wrap:anywhere}.status:empty{display:none}
+.results{margin-top:18px}.results[hidden]{display:none}.result-head{color:var(--gold);font-size:14px;text-align:center;margin:0 0 13px}.ticket{background:var(--cream);color:var(--green);padding:21px;border-radius:17px;margin-bottom:12px;border-top:4px solid #c6a56a}.ticket h2{font-size:17px;line-height:1.35;margin:0 0 12px}.code{display:block;background:#e9eee6;font:750 23px/1.35 ui-monospace,monospace;letter-spacing:.03em;padding:14px;border-radius:9px;text-align:center;overflow-wrap:anywhere;user-select:all}.actions{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:11px}.copy{color:var(--green);background:white;border:1px solid #a5b5aa;padding:10px}.cta{background:var(--green);color:white;padding:10px}.reset{width:100%;background:transparent;color:var(--gold);padding:10px;border:1px solid #809487}.foot{text-align:center;color:var(--muted);font-size:12px;margin:23px 0 0}button:focus-visible,a:focus-visible{outline:3px solid #b79252;outline-offset:3px}
+@media(max-width:360px){main{padding:20px 12px}.panel{padding:18px}.actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">SKN CHRISTMAS FESTIVAL 2026</div><div class="ornament" aria-hidden="true">🎁</div><h1>나의 비밀 참여 코드</h1><p>정보를 확인하고 두 가지 이벤트에 참여하세요.</p></header>
+<section class="panel" id="formPanel">
+<form id="lookup">
+<label for="cohort">기수</label><input id="cohort" name="cohort" inputmode="numeric" maxlength="8" placeholder="예: 39" required autocomplete="off">
+<label for="student">이름</label><input id="student" name="student" maxlength="50" placeholder="등록된 이름" required autocomplete="off">
+<label for="birthday">생일 4자리 (MMDD)</label><input id="birthday" name="birthday" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="예: 3월 5일 → 0305" required autocomplete="off">
+<button class="submit" id="submit" type="submit">내 참여 코드 확인하기</button>
+<p class="notice">코드는 개인별로 지급됩니다. 다른 사람에게 공유하지 마세요. 정보 불일치가 반복되면 잠시 조회가 제한됩니다.</p>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+</form></section>
+<section class="results" id="results" hidden aria-labelledby="resultHeading">
+<h2 class="result-head" id="resultHeading" tabindex="-1">✓ 참여 코드 확인 완료</h2>
+<article class="ticket"><h2>🎅 AI SANTA CHALLENGE</h2><output class="code" id="santaCode"></output><div class="actions"><button class="copy" type="button" data-code="santaCode">코드 복사</button><a class="cta" href="https://skn-ai-santa.netlify.app/" target="_blank" rel="noopener noreferrer">산타 참여하기 ↗</a></div></article>
+<article class="ticket"><h2>🏆 CHRISTMAS AWARDS</h2><output class="code" id="awardsCode"></output><div class="actions"><button class="copy" type="button" data-code="awardsCode">코드 복사</button><a class="cta" href="https://skn-christmas-awards.netlify.app/" target="_blank" rel="noopener noreferrer">투표하러 가기 ↗</a></div></article>
+<button type="button" class="reset" id="reset">코드 숨기기 · 처음으로</button>
+</section>
+<p class="foot">조회가 어려우면 서현 매니저에게 문의해 주세요.</p>
+</main>
+<script>
+"use strict";
+const API="https://hsdpxydfqjpczpcpcpkd.supabase.co";
+const KEY="sb_publishable_ac_2R9D-bS_4Uzax5ZPAtQ_UaOgBhQv";
+const byId=id=>document.getElementById(id);
+const form=byId("lookup"), status=byId("status"), submit=byId("submit"), results=byId("results");
+let pending=false;
+function clearCodes(){byId("santaCode").textContent="";byId("awardsCode").textContent="";results.hidden=true;byId("formPanel").hidden=false;form.reset();status.textContent="";}
+byId("reset").addEventListener("click",()=>{clearCodes();byId("cohort").focus()});
+window.addEventListener("pagehide",clearCodes);
+function validBirthday(s){if(!/^\d{4}$/.test(s))return false;const m=Number(s.slice(0,2)),d=Number(s.slice(2));return m>=1&&m<=12&&d>=1&&d<=[31,29,31,30,31,30,31,31,30,31,30,31][m-1]}
+form.addEventListener("submit",async e=>{
+ e.preventDefault();if(pending)return;
+ const cohort=byId("cohort").value.trim().replace(/\s/g,"").replace(/기$/,"");
+ const name=byId("student").value.trim(),birthday=byId("birthday").value;
+ status.textContent="";
+ if(!/^\d{1,5}$/.test(cohort)||!name||!validBirthday(birthday)){status.textContent="기수, 이름과 생일 4자리를 다시 확인해 주세요.";return;}
+ pending=true;submit.disabled=true;submit.textContent="확인 중…";
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+ try{
+  const response=await fetch(API+"/rest/v1/rpc/christmas_code_lookup",{method:"POST",headers:{"apikey":KEY,"Content-Type":"application/json"},body:JSON.stringify({p_cohort:cohort,p_name:name,p_birthday:birthday}),cache:"no-store",signal:controller.signal});
+  if(!response.ok)throw Error("lookup failed");
+  const data=await response.json();
+  if(data?.status==="ok"&&typeof data.santa_code==="string"&&typeof data.awards_code==="string"){
+   byId("santaCode").textContent=data.santa_code;byId("awardsCode").textContent=data.awards_code;form.reset();byId("formPanel").hidden=true;results.hidden=false;byId("resultHeading").focus();
+  }else if(data?.status==="closed"){status.textContent="아직 코드 조회 기간이 아닙니다. 운영진에게 문의해 주세요.";}
+  else{status.textContent="정보가 일치하지 않거나 조회가 잠시 제한되었습니다. 다시 확인하거나 운영진에게 문의해 주세요.";}
+ }catch{status.textContent="연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.";}
+ finally{clearTimeout(timer);pending=false;submit.disabled=false;submit.textContent="내 참여 코드 확인하기";}
+});
+document.querySelectorAll("[data-code]").forEach(button=>button.addEventListener("click",async()=>{
+ const code=byId(button.dataset.code).textContent;if(!code)return;
+ try{await navigator.clipboard.writeText(code);button.textContent="복사 완료";setTimeout(()=>button.textContent="코드 복사",1400);}
+ catch{const range=document.createRange();range.selectNodeContents(byId(button.dataset.code));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);button.textContent="선택됨 · 직접 복사";}
+}));
+</script>
+</body>
+</html>
